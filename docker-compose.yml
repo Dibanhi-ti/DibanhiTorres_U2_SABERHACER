@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: tareas-backend
+    ports:
+      - "3000:3000"
+    networks:
+      - noteplus-network
+
+  frontend:
+    build: ./frontend
+    container_name: tareas-frontend
+    ports:
+      - "8081:80"  # host:contenedor
+    depends_on:
+      - backend
+    networks:
+      - noteplus-network
+
+networks:
+  noteplus-network:
+    driver: bridge
+

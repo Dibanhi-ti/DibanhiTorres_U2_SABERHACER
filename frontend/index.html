@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotePlus - Tus Notas Personales</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📝</span>
+                <h1>NotePlus</h1>
+            </div>
+            <p class="subtitle">Guarda y organiza tus ideas</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Formulario para crear notas -->
+            <section class="note-form-section">
+                <div class="card">
+                    <h2 class="section-title">✍️ Crear Nueva Nota</h2>
+                    <form id="noteForm" class="note-form">
+                        <div class="form-group">
+                            <label for="noteTitle">Título</label>
+                            <input 
+                                type="text" 
+                                id="noteTitle" 
+                                placeholder="Título de tu nota" 
+                                required
+                                maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="noteContent">Contenido</label>
+                            <textarea 
+                                id="noteContent" 
+                                placeholder="Escribe aquí el contenido de tu nota..."
+                                required
+                                rows="6"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>➕ Agregar Nota</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sección de notas -->
+            <section class="notes-section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2 class="section-title">📚 Mis Notas</h2>
+                        <span class="note-counter" id="noteCounter">0 notas</span>
+                    </div>
+                    
+                    <div id="notesList" class="notes-grid">
+                        <!-- Las notas se renderizan aquí dinámicamente -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>NotePlus &copy; 2024 - Gestiona tus notas de manera simple</p>
+        </footer>
+    </div>
+
+    <!-- Contenedor de alertas -->
+    <div id="alertContainer"></div>
+
+    <!-- Script JavaScript -->
+
+    <script src="main.js"></script>
+
+</body>
+</html>
